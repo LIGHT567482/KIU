@@ -1,20 +1,39 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { login as loginRequest } from './api';
+import { login as loginRequest } from '../api/client';
 
 const TOKEN_KEY = 'token';
 const PROFILE_KEY = 'kiu.student';
 
 const AuthContext = createContext(null);
 
-/* Display fallbacks for the chrome (greeting, avatar, scope switcher). The login
-   response is the source of truth wherever it actually carries these fields. */
-const PROFILE_DEFAULTS = {
-  year: 3,
-  programme: 'BSc Software Engineering',
-  campus: 'Kampala Main Campus',
-  term: '2026/2027 · Sem 1',
+/* The confirmed shape of a successful sign-in:
+
+     data.student_user = { uuid, registration_no, name, email,
+                           is_active, campus_id }
+     data.token
+     data.device_status
+
+   Note what is NOT there: programme, year of study, and term. Those were
+   previously defaulted to mockup values, which meant every student was shown
+   "Year 3 · BSc Software Engineering" regardless of who they were. Anything the
+   service doesn't send now renders empty instead — no display is better than a
+   confidently wrong one. */
+
+/* campus_id is a slug ("western"), not something to show a student. Map the ones
+   we've seen and title-case anything new rather than inventing a campus. */
+const CAMPUS_NAMES = {
+  western: 'Western Campus',
+  main: 'Kampala Main Campus',
+  kampala: 'Kampala Main Campus',
 };
+
+function campusFrom(student) {
+  if (student.campus) return student.campus;
+  const id = student.campus_id;
+  if (!id) return '';
+  return CAMPUS_NAMES[id] || String(id).replace(/\b\w/g, (c) => c.toUpperCase());
+}
 
 function initialsFrom(name, fallback) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
@@ -23,25 +42,26 @@ function initialsFrom(name, fallback) {
   return String(fallback || 'ST').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase();
 }
 
-/* The exact success payload isn't pinned down yet, so pick up whichever of the
-   common field spellings the service sends and degrade gracefully otherwise. */
+/* `student_user` is what the service actually sends; the other spellings are
+   kept as cheap insurance in case a different environment differs. */
 export function toProfile(data, registrationNo) {
-  const s = data?.student ?? data?.user ?? data ?? {};
+  const s = data?.student_user ?? data?.student ?? data?.user ?? data ?? {};
   const fullName = s.name || s.full_name || s.student_name || '';
   const firstName =
     s.first_name || s.firstname || (fullName ? fullName.split(/\s+/)[0] : '') || 'there';
 
   return {
-    ...PROFILE_DEFAULTS,
     registrationNo: s.registration_no || registrationNo,
-    id: s.registration_no || registrationNo,
+    id: s.uuid || s.registration_no || registrationNo,
+    email: s.email || '',
     firstName,
     fullName: fullName || firstName,
     initials: initialsFrom(fullName || firstName, registrationNo),
-    year: s.year_of_study || s.year || PROFILE_DEFAULTS.year,
-    programme: s.programme || s.program || s.course || PROFILE_DEFAULTS.programme,
-    campus: s.campus || PROFILE_DEFAULTS.campus,
-    term: s.term || s.semester || PROFILE_DEFAULTS.term,
+    campus: campusFrom(s),
+    // Not returned by the login endpoint — left empty rather than fabricated.
+    year: s.year_of_study || s.year || null,
+    programme: s.programme || s.program || s.course || '',
+    term: s.term || s.semester || '',
   };
 }
 

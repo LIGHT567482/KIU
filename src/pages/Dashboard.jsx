@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import TopBar from '../components/TopBar';
-import { useAuth } from '../auth';
+import { useAuth } from '../context/AuthContext';
 import './Dashboard.css';
 
 const MODULES = [
@@ -88,11 +88,19 @@ export default function Dashboard() {
 
         <div className="kiu-hero with-pill">
           <div>
-            <div className="eyebrow">Welcome back, Year {student.year}</div>
+            {/* The login response carries neither year nor programme, so each
+                part is dropped when absent rather than rendering a stray "Year"
+                or a dangling separator. */}
+            <div className="eyebrow">
+              {student.year ? `Welcome back, Year ${student.year}` : 'Welcome back'}
+            </div>
             <h1>Hello, {student.firstName}.</h1>
             <p className="sub">
-              {student.programme} · {student.campus} · Registration for 2026/2027 Sem 1 is
-              open until 15 May.
+              {[student.programme, student.campus]
+                .filter(Boolean)
+                .map((part) => `${part} · `)
+                .join('')}
+              Registration for 2026/2027 Sem 1 is open until 15 May.
             </p>
           </div>
           <div className="pill">

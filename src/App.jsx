@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
-import { AuthProvider, RequireAuth } from './auth';
+import { AuthProvider, RequireAuth } from './context/AuthContext';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Hostels from './pages/Hostels';
@@ -69,8 +69,10 @@ export default function App() {
               </RequireAuth>
             }
           >
-            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/hostels" element={<Hostels />} />
+            {/* Signing in goes straight to the catalogue, so nothing links here
+                any more. The route stays so the screen isn't lost. */}
+            <Route path="/dashboard" element={<Dashboard />} />
             {PENDING.map((p) => (
               <Route
                 key={p.path}
@@ -80,7 +82,7 @@ export default function App() {
             ))}
           </Route>
 
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          <Route path="*" element={<Navigate to="/hostels" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

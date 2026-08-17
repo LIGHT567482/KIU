@@ -1,14 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../auth';
-// TEMPORARY: dev-only notice. Remove this import with src/mockAuth.js.
-import { MOCK_CREDENTIALS, MOCK_ENABLED } from '../mockAuth';
+import { useAuth } from '../context/AuthContext';
 import './Login.css';
 
 /* Friendly names for the guarded routes, so a bounced visitor is told which
    screen they were reaching for rather than just "you must sign in". */
 const PATH_LABELS = {
-  '/dashboard': 'your dashboard',
   '/hostels': 'hostel booking',
   '/hostels/my-bookings': 'your hostel bookings',
   '/registration': 'course registration',
@@ -39,8 +36,10 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const regRef = useRef(null);
 
+  /* Signing in lands on the hostel catalogue, not the dashboard — unless the
+     guard bounced the student here from somewhere else, which wins. */
   const redirectedFrom = location.state?.from?.pathname;
-  const from = redirectedFrom || '/dashboard';
+  const from = redirectedFrom || '/hostels';
 
   /* Bounced here by the route guard: put the cursor straight in the form so the
      student can act on the prompt without hunting for it. */
@@ -213,16 +212,6 @@ export default function Login() {
                 {busy ? 'Signing you in…' : 'Sign in to my portal'} <span>→</span>
               </button>
             </form>
-
-            {/* TEMPORARY: dev-only notice. Remove with src/mockAuth.js. */}
-            {MOCK_ENABLED && MOCK_CREDENTIALS && (
-              <div className="dev-mock" data-testid="dev-mock">
-                <b>Dev mock auth is on.</b> Use{' '}
-                <code>{MOCK_CREDENTIALS.registrationNo}</code> /{' '}
-                <code>{MOCK_CREDENTIALS.password}</code> to sign in without the
-                backend. Any other credentials go to the live API.
-              </div>
-            )}
 
             <div className="alt-auth">
               <div className="k">Or continue with</div>

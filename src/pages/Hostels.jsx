@@ -1,7 +1,9 @@
 import React from 'react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import TopBar from '../components/TopBar';
+import { getHostels } from '../api/client';
+import { useAuth } from '../context/AuthContext';
 import { BEDS_PER_HOSTEL, HOSTELS } from '../data/hostels';
 import './Hostels.css';
 
@@ -34,9 +36,66 @@ function toggle(list, value) {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 }
 
+/* The catalogue endpoint isn't built yet, so its payload shape is unconfirmed.
+   Accept the plausible spellings and fill the rest with what the card and the
+   filters need, the same way toProfile() handles the login response. */
+function toHostel(raw, index) {
+  const name = raw.name || raw.hostel_name || raw.title || `Hostel ${index + 1}`;
+  const gender = raw.gender || raw.gender_restriction || 'Mixed';
+  const roomType = raw.room_type || raw.roomType || 'Double';
+  const amenities = raw.amenities || raw.facilities || [];
+  const owner = raw.owner || (raw.is_partner ? 'Partner' : 'KIU');
+
+  return {
+    id: raw.id ?? raw.hostel_id ?? `hostel-${index}`,
+    name,
+    photoLabel: raw.photo_label || name,
+    photoGradient: raw.photo_gradient,
+    owner,
+    prevStay: Boolean(raw.previously_stayed ?? raw.prevStay),
+    distanceKm: Number(raw.distance_km ?? raw.distanceKm ?? 0),
+    rating: Number(raw.rating ?? 0),
+    note: raw.note || '',
+    gender,
+    roomType,
+    amenities,
+    tags: raw.tags || [gender, roomType, ...amenities],
+    price: Number(raw.price ?? raw.price_per_semester ?? raw.fee ?? 0),
+    action: raw.action || 'Reserve →',
+  };
+}
+
 export default function Hostels() {
+  const { token, signOut } = useAuth();
   const [filters, setFilters] = useState(INITIAL_FILTERS);
   const [sort, setSort] = useState('distance');
+
+  /* 'loading' → 'live' when the API answers, or 'sample' when it can't. The
+     endpoint currently 404s, so 'sample' is what you'll see until it ships. */
+  const [status, setStatus] = useState('loading');
+  const [hostels, setHostels] = useState([]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    getHostels({ token, signal: controller.signal })
+      .then((list) => {
+        setHostels(list.map(toHostel));
+        setStatus('live');
+      })
+      .catch((err) => {
+        if (err?.name === 'AbortError') return;
+        // An expired token is the one failure the student must act on.
+        if (err?.code === 'unauthenticated') {
+          signOut();
+          return;
+        }
+        setHostels(HOSTELS);
+        setStatus('sample');
+      });
+
+    return () => controller.abort();
+  }, [token, signOut]);
 
   const update = (patch) => setFilters((f) => ({ ...f, ...patch }));
 
@@ -44,7 +103,7 @@ export default function Hostels() {
     const min = Number(filters.minPrice) || 0;
     const max = Number(filters.maxPrice) || Infinity;
 
-    return HOSTELS.filter((h) => {
+    return hostels.filter((h) => {
       if (!filters.owners.includes(h.owner)) return false;
       if (h.price < min || h.price > max) return false;
       if (filters.gender === 'Male' && h.gender !== 'Male') return false;
@@ -54,7 +113,7 @@ export default function Hostels() {
       if (filters.hidePrevStay && h.prevStay) return false;
       return true;
     }).sort(SORTS[sort].fn);
-  }, [filters, sort]);
+  }, [hostels, filters, sort]);
 
   return (
     <div className="hostels-page">
@@ -89,9 +148,22 @@ export default function Hostels() {
 
         <main className="main">
           <div className="crumbs">
-            <Link to="/dashboard">Dashboard</Link>
+            Student Portal
             <span className="sep">›</span> Hostels
           </div>
+
+          {status === 'sample' && (
+            <div className="returning-banner sample-notice" role="status">
+              <div className="ic">⚠️</div>
+              <div>
+                <h3>Showing sample listings</h3>
+                <p>
+                  The live hostel catalogue isn&apos;t available right now, so these are
+                  example listings. Prices and availability may not be current.
+                </p>
+              </div>
+            </div>
+          )}
 
           <div className="returning-banner">
             <div className="ic">🏠</div>
@@ -230,12 +302,19 @@ export default function Hostels() {
 
             <div>
               <div className="summary-bar">
-                <span>
-                  <b>{visible.length}</b> hostel{visible.length === 1 ? '' : 's'} match
-                </span>
-                <span>
-                  <b>{(visible.length * BEDS_PER_HOSTEL).toLocaleString()}</b> beds available
-                </span>
+                {status === 'loading' ? (
+                  <span>Loading hostels…</span>
+                ) : (
+                  <>
+                    <span>
+                      <b>{visible.length}</b> hostel{visible.length === 1 ? '' : 's'} match
+                    </span>
+                    <span>
+                      <b>{(visible.length * BEDS_PER_HOSTEL).toLocaleString()}</b> beds
+                      available
+                    </span>
+                  </>
+                )}
                 <select value={sort} onChange={(e) => setSort(e.target.value)}>
                   {Object.entries(SORTS).map(([key, { label }]) => (
                     <option key={key} value={key}>
@@ -245,7 +324,23 @@ export default function Hostels() {
                 </select>
               </div>
 
-              {visible.length === 0 ? (
+              {status === 'loading' ? (
+                <div className="results" aria-busy="true">
+                  {Array.from({ length: 4 }, (_, i) => (
+                    <div className="card is-skeleton" key={i} aria-hidden="true">
+                      <div className="photo" />
+                      <div className="body">
+                        <div className="line w70" />
+                        <div className="line w40" />
+                        <div className="line w90" />
+                      </div>
+                      <div className="foot">
+                        <div className="line w30" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : visible.length === 0 ? (
                 <p className="empty">
                   No hostels match these filters. Try widening the price range or distance.
                 </p>

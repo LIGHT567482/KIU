@@ -228,25 +228,6 @@
 .login-page .right .sub { color: var(--muted); font-size: 13.5px; margin-bottom: 26px; line-height: 1.5; }
 .login-page .right .sub a { color: var(--green-700); font-weight: 700; }
 
-/* TEMPORARY: dev-only mock-auth notice. Remove with src/mockAuth.js. */
-.login-page .dev-mock {
-  margin-top: 18px;
-  padding: 10px 12px;
-  border: 1px dashed #ecd69a;
-  background: #fffbea;
-  border-radius: var(--r);
-  font-size: 11.5px;
-  line-height: 1.55;
-  color: #6b5a0e;
-}
-.login-page .dev-mock code {
-  background: #fff;
-  border: 1px solid #ecd69a;
-  border-radius: 4px;
-  padding: 1px 5px;
-  font-size: 11px;
-}
-
 /* Shown when the route guard bounced a signed-out visitor to this page. */
 .login-page .auth-notice {
   display: flex;

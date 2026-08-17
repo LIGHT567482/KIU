@@ -1,10 +1,10 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useAuth } from '../auth';
+import { useAuth } from '../context/AuthContext';
 import './TopBar.css';
 
-/* Mirrors the nav in the SP-02 mockup — every entry routes somewhere real. */
+/* Mirrors the nav in the SP-02 mockup — every entry routes somewhere real.
+   Dashboard is deliberately absent: the portal opens on the catalogue. */
 const NAV_ITEMS = [
-  { label: 'Dashboard', to: '/dashboard' },
   { label: 'Hostels', to: '/hostels' },
   { label: 'Registration', to: '/registration' },
   { label: 'Results', to: '/results' },
@@ -24,7 +24,7 @@ export default function TopBar() {
 
   return (
     <div className="topbar">
-      <Link className="lockup" to="/dashboard">
+      <Link className="lockup" to="/hostels">
         <div className="crest">
           <img src="/kiu-logo.jpg" alt="KIU" />
         </div>
@@ -51,7 +51,7 @@ export default function TopBar() {
           <div className="trigger">
             <span className="icn">🏫</span>
             <span className="label">
-              <b>Kampala Main</b>
+              <b>{student?.campus || 'KIU'}</b>
               <small>{student?.term}</small>
             </span>
             <span className="chev">▾</span>

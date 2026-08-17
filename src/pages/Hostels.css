@@ -270,6 +270,43 @@
 .hostels-page .card .foot .cta.outline { background: #fff; border: 1px solid var(--line); color: var(--ink); }
 .hostels-page .card .foot .cta.outline:hover { border-color: var(--green); color: var(--green-900); }
 
+/* ---------- Sample-data notice ---------- */
+/* Same shape as the returning-student banner, recoloured as a caution. */
+.hostels-page .returning-banner.sample-notice {
+  background: #fdf8ec;
+  border-color: #f0e0bd;
+  margin-bottom: 14px;
+}
+.hostels-page .sample-notice .ic { background: #fff; border-color: #f0e0bd; }
+.hostels-page .sample-notice h3 { color: var(--warn); }
+
+/* ---------- Loading skeletons ---------- */
+.hostels-page .card.is-skeleton { pointer-events: none; }
+.hostels-page .card.is-skeleton .photo { background: var(--soft); }
+.hostels-page .card.is-skeleton .foot { display: block; }
+.hostels-page .card.is-skeleton .line {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--soft);
+  margin-bottom: 8px;
+}
+.hostels-page .card.is-skeleton .w30 { width: 30%; }
+.hostels-page .card.is-skeleton .w40 { width: 40%; }
+.hostels-page .card.is-skeleton .w70 { width: 70%; }
+.hostels-page .card.is-skeleton .w90 { width: 90%; }
+
+.hostels-page .card.is-skeleton .photo,
+.hostels-page .card.is-skeleton .line { animation: kiu-pulse 1.4s ease-in-out infinite; }
+
+@keyframes kiu-pulse {
+  50% { opacity: .55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hostels-page .card.is-skeleton .photo,
+  .hostels-page .card.is-skeleton .line { animation: none; }
+}
+
 @media (max-width: 1100px) {
   .hostels-page .catalogue { grid-template-columns: 1fr; }
   .hostels-page .filters { position: static; }
