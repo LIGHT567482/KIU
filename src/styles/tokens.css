@@ -1,0 +1,68 @@
+/* ============================================================
+   KIU Student Portal — design tokens & base styles
+   Ported from the shared mockup stylesheet (mockup.css) so the
+   React app matches the approved SP-01 / SP-02 designs.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
+
+:root {
+  --green: #1B9E3D;
+  --green-700: #15832f;
+  --green-900: #0F6B29;
+  --green-50: #eaf7ee;
+
+  --ink: #1A2A44;
+  --ink-900: #0e1a2e;
+  --muted: #5a657a;
+  --muted-2: #8a93a6;
+
+  --line: #dfe3eb;
+  --soft: #f5f7fb;
+  --softer: #fafbfd;
+
+  --danger: #c0392b;
+  --warn: #a15c07;
+  --ok: #0f7a4a;
+
+  --r: 8px;
+  --r-lg: 12px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 30, 60, .06), 0 1px 1px rgba(15, 30, 60, .04);
+  --shadow-md: 0 8px 20px rgba(15, 30, 60, .10);
+  --shadow-lg: 0 24px 60px rgba(15, 30, 60, .18);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 14.5px/1.55 "Inter", "Segoe UI", -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01" on, "cv11" on;
+}
+
+a { color: var(--green-700); text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font: inherit; }
+
+/* ---------- Shared CTA ---------- */
+.kiu-cta {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13.5px;
+  text-align: center;
+  border: 0;
+  cursor: pointer;
+  transition: background .15s;
+}
+.kiu-cta:hover { background: var(--green-700); color: #fff; }
+.kiu-cta.outline { background: #fff; border: 1.5px solid var(--line); color: var(--ink); }
+.kiu-cta.outline:hover { border-color: var(--green); color: var(--green-900); background: #fff; }

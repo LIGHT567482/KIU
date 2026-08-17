@@ -1,0 +1,184 @@
+/* SP-02 — Dashboard
+   Scoped under .dashboard-page for the same reason as Login.css: these
+   stylesheets share one global bundle. */
+
+.dashboard-page .app {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+.dashboard-page .app.no-side {
+  display: block;
+  padding: 26px 30px;
+  background: var(--softer);
+}
+
+.dashboard-page .crumbs { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+/* ---- Hero ---- */
+.dashboard-page .kiu-hero {
+  background: linear-gradient(135deg, var(--green-50), #fff);
+  border: 1px solid var(--green);
+  border-left: 4px solid var(--green);
+  padding: 26px 30px;
+  border-radius: var(--r-lg);
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.dashboard-page .kiu-hero::after {
+  content: "";
+  position: absolute;
+  right: -60px; bottom: -60px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(27, 158, 61, .1), transparent 70%);
+  pointer-events: none;
+}
+.dashboard-page .kiu-hero > * { position: relative; z-index: 1; }
+.dashboard-page .kiu-hero .eyebrow {
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--green-700);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.dashboard-page .kiu-hero h1 {
+  margin: 0 0 6px;
+  font-family: "Fraunces", serif;
+  font-size: 28px;
+  color: var(--ink-900);
+  font-weight: 600;
+}
+.dashboard-page .kiu-hero .sub { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0; }
+.dashboard-page .kiu-hero.with-pill {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+}
+.dashboard-page .kiu-hero .pill {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 12px 18px;
+  border-radius: 12px;
+  text-align: center;
+}
+.dashboard-page .kiu-hero .pill .k {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.dashboard-page .kiu-hero .pill b {
+  font-family: "Fraunces", serif;
+  font-size: 16px;
+  color: var(--ink-900);
+}
+
+/* ---- Module grid ---- */
+.dashboard-page .module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.dashboard-page .module {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--green);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  position: relative;
+  transition: all .15s;
+}
+.dashboard-page .module:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.dashboard-page .module:hover .kiu-cta { background: var(--green-700); }
+.dashboard-page .module:hover .kiu-cta.outline { border-color: var(--green); color: var(--green-900); }
+
+/* The card lifts on hover, so the whole card should be clickable — not just the
+   button. The CTA stretches over the card instead of the card being wrapped in
+   a second anchor, which would nest links and break keyboard navigation. */
+.dashboard-page .module { cursor: pointer; }
+.dashboard-page .module .kiu-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+}
+/* Keyboard focus still lands on the CTA alone; show it on the whole card. */
+.dashboard-page .module:focus-within {
+  box-shadow: var(--shadow-md);
+  border-color: var(--green);
+}
+.dashboard-page .module .kiu-cta:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.dashboard-page .module h3 { margin: 0 0 4px; font-size: 15px; color: var(--ink-900); }
+.dashboard-page .module p {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.dashboard-page .module .badge {
+  position: absolute;
+  top: 14px; right: 14px;
+  background: var(--green-50);
+  color: var(--green-900);
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border: 1px solid var(--green);
+}
+
+/* ---- Recent activity ---- */
+.dashboard-page .activity {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green);
+  border-radius: var(--r-lg);
+  padding: 22px;
+}
+.dashboard-page .activity h3 {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--ink-900);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.dashboard-page .activity .row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dashboard-page .activity .row:last-child { border: 0; }
+.dashboard-page .activity .dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(27, 158, 61, .15);
+}
+.dashboard-page .activity .dot.info { background: #1b6b9e; box-shadow: 0 0 0 3px rgba(27, 107, 158, .15); }
+.dashboard-page .activity .dot.warn { background: #a15c07; box-shadow: 0 0 0 3px rgba(161, 92, 7, .15); }
+.dashboard-page .activity .detail { font-size: 12px; color: var(--muted); }
+.dashboard-page .activity .inline-link { color: var(--green-700); font-weight: 600; }
+.dashboard-page .activity .time { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+@media (max-width: 1080px) {
+  .dashboard-page .module-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .dashboard-page .app.no-side { padding: 20px 16px; }
+  .dashboard-page .module-grid { grid-template-columns: 1fr; }
+  .dashboard-page .kiu-hero.with-pill { grid-template-columns: 1fr; }
+  .dashboard-page .activity .row { grid-template-columns: auto 1fr; }
+  .dashboard-page .activity .time { grid-column: 2; }
+}

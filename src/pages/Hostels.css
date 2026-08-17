@@ -1,0 +1,284 @@
+/* SP-H03 — Hostel catalogue. Scoped under .hostels-page (see Login.css). */
+
+.hostels-page .app { display: flex; min-height: calc(100vh - 64px); }
+.hostels-page .main { flex: 1; padding: 26px 30px; background: var(--softer); min-width: 0; }
+
+.hostels-page .crumbs { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+.hostels-page .crumbs .sep { margin: 0 6px; color: var(--muted-2); }
+
+/* ---- Left rail ---- */
+.hostels-page .side {
+  width: 240px;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  padding: 18px 14px;
+  flex: 0 0 auto;
+}
+.hostels-page .side .group { margin-bottom: 18px; }
+.hostels-page .side .group h6 {
+  margin: 0 0 8px 8px;
+  color: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.hostels-page .side .item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.hostels-page .side a.item:hover { background: var(--soft); }
+.hostels-page .side .item.is-active { background: var(--green-50); color: var(--green-900); font-weight: 700; }
+.hostels-page .side .item .ic {
+  width: 18px; height: 18px;
+  border-radius: 5px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+.hostels-page .side .item .ic.accent { background: var(--green); border-color: var(--green); }
+.hostels-page .side .item .count {
+  margin-left: auto;
+  font-size: 10px;
+  background: var(--green);
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+.hostels-page .side .item .count.muted { background: var(--muted-2); }
+.hostels-page .side .item.prev-stay { background: var(--softer); border: 1px dashed var(--line); }
+.hostels-page .side .item.prev-stay small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ---- Returning-student banner ---- */
+.hostels-page .returning-banner {
+  background: linear-gradient(135deg, var(--green-50), #fff);
+  border: 1px solid var(--green);
+  border-left: 4px solid var(--green);
+  color: var(--ink);
+  border-radius: var(--r-lg);
+  padding: 20px 26px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 18px;
+  align-items: center;
+}
+.hostels-page .returning-banner .ic {
+  width: 48px; height: 48px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+.hostels-page .returning-banner h3 {
+  margin: 0 0 3px;
+  font-family: "Fraunces", serif;
+  font-size: 20px;
+  color: var(--ink-900);
+}
+.hostels-page .returning-banner p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.hostels-page .returning-banner .window {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  border-radius: var(--r);
+  text-align: center;
+}
+.hostels-page .returning-banner .window .k {
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+.hostels-page .returning-banner .window b {
+  font-family: "Fraunces", serif;
+  font-size: 17px;
+  color: var(--ink-900);
+  display: block;
+}
+.hostels-page .returning-banner .window small { font-size: 11px; color: var(--muted); }
+
+/* ---- Catalogue layout ---- */
+.hostels-page .catalogue { display: grid; grid-template-columns: 250px 1fr; gap: 22px; }
+
+.hostels-page .filters {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  position: sticky;
+  top: 14px;
+  align-self: start;
+}
+.hostels-page .filters h4 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--ink-900);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.hostels-page .filters .fg { margin-bottom: 14px; }
+.hostels-page .filters .fg h6 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.hostels-page .filters label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  padding: 3px 0;
+  cursor: pointer;
+}
+.hostels-page .filters input[type=checkbox],
+.hostels-page .filters input[type=radio] { accent-color: var(--green); }
+.hostels-page .filters .price-row { display: flex; gap: 5px; }
+.hostels-page .filters input[type=number] {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+}
+.hostels-page .filters .reset { width: 100%; margin-top: 4px; font-size: 12.5px; padding: 9px; }
+
+/* ---- Results ---- */
+.hostels-page .summary-bar {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 12px 16px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.hostels-page .summary-bar .stat b,
+.hostels-page .summary-bar b { color: var(--ink-900); font-weight: 700; }
+.hostels-page .summary-bar select {
+  margin-left: auto;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+  cursor: pointer;
+}
+
+.hostels-page .empty {
+  background: #fff;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-lg);
+  padding: 34px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.hostels-page .results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.hostels-page .card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.hostels-page .card .photo {
+  height: 140px;
+  background: linear-gradient(135deg, #1B9E3D, #0F6B29);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fraunces", serif;
+  font-size: 16px;
+  position: relative;
+}
+.hostels-page .card .photo .badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: rgba(255, 255, 255, .95);
+  color: var(--ink-900);
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.hostels-page .card .photo .prev-stay {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: var(--green);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.hostels-page .card .body { padding: 12px 14px; flex: 1; }
+.hostels-page .card h4 { margin: 0 0 3px; font-size: 14.5px; color: var(--ink-900); }
+.hostels-page .card .meta { font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+.hostels-page .card .tags { display: flex; gap: 3px; flex-wrap: wrap; margin-bottom: 8px; }
+.hostels-page .card .tag { background: var(--soft); padding: 2px 7px; border-radius: 10px; font-size: 10.5px; }
+.hostels-page .card .tag.g { background: var(--green-50); color: var(--green-900); }
+.hostels-page .card .foot {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--softer);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hostels-page .card .foot b { font-family: "Fraunces", serif; font-size: 16px; color: var(--ink-900); }
+.hostels-page .card .foot small { font-size: 10.5px; color: var(--muted); display: block; }
+.hostels-page .card .foot .cta {
+  background: var(--green);
+  color: #fff;
+  padding: 6px 13px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+}
+.hostels-page .card .foot .cta:hover { background: var(--green-700); }
+.hostels-page .card .foot .cta.outline { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+.hostels-page .card .foot .cta.outline:hover { border-color: var(--green); color: var(--green-900); }
+
+@media (max-width: 1100px) {
+  .hostels-page .catalogue { grid-template-columns: 1fr; }
+  .hostels-page .filters { position: static; }
+}
+
+@media (max-width: 860px) {
+  .hostels-page .app { display: block; }
+  .hostels-page .side { width: 100%; border-right: 0; border-bottom: 1px solid var(--line); }
+  .hostels-page .main { padding: 18px 16px; }
+  .hostels-page .results { grid-template-columns: 1fr; }
+  .hostels-page .returning-banner { grid-template-columns: 1fr; }
+}
